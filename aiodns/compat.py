@@ -8,7 +8,7 @@ to maintain backward compatibility with existing code.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Union, cast
+from typing import cast
 
 import pycares
 
@@ -147,36 +147,36 @@ class AresHostResult:
 
 
 # Type alias for a single converted record
-ConvertedRecord = Union[
-    AresQueryAResult,
-    AresQueryAAAAResult,
-    AresQueryCNAMEResult,
-    AresQueryMXResult,
-    AresQueryNSResult,
-    AresQueryTXTResult,
-    AresQuerySOAResult,
-    AresQuerySRVResult,
-    AresQueryNAPTRResult,
-    AresQueryCAAResult,
-    AresQueryPTRResult,
-    pycares.DNSRecord,  # Unknown types returned as-is
-]
+ConvertedRecord = (
+    AresQueryAResult
+    | AresQueryAAAAResult
+    | AresQueryCNAMEResult
+    | AresQueryMXResult
+    | AresQueryNSResult
+    | AresQueryTXTResult
+    | AresQuerySOAResult
+    | AresQuerySRVResult
+    | AresQueryNAPTRResult
+    | AresQueryCAAResult
+    | AresQueryPTRResult
+    | pycares.DNSRecord  # Unknown types returned as-is
+)
 
 # Type alias for query results
-QueryResult = Union[
-    list[AresQueryAResult],
-    list[AresQueryAAAAResult],
-    AresQueryCNAMEResult,
-    list[AresQueryMXResult],
-    list[AresQueryNSResult],
-    list[AresQueryTXTResult],
-    AresQuerySOAResult,
-    list[AresQuerySRVResult],
-    list[AresQueryNAPTRResult],
-    list[AresQueryCAAResult],
-    AresQueryPTRResult,
-    list[ConvertedRecord],  # For ANY query type
-]
+QueryResult = (
+    list[AresQueryAResult]
+    | list[AresQueryAAAAResult]
+    | AresQueryCNAMEResult
+    | list[AresQueryMXResult]
+    | list[AresQueryNSResult]
+    | list[AresQueryTXTResult]
+    | AresQuerySOAResult
+    | list[AresQuerySRVResult]
+    | list[AresQueryNAPTRResult]
+    | list[AresQueryCAAResult]
+    | AresQueryPTRResult
+    | list[ConvertedRecord]  # For ANY query type
+)
 
 
 def _convert_record(record: pycares.DNSRecord) -> ConvertedRecord:

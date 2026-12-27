@@ -1,4 +1,3 @@
-target-version = "py39"
 line-length = 79
 
 [lint]
