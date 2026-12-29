@@ -947,16 +947,17 @@ def test_nameservers_ipv6_without_brackets_or_port() -> None:
     loop = asyncio.new_event_loop()
     resolver = aiodns.DNSResolver(loop=loop, timeout=5.0)
 
-    resolver.nameservers = ['::1', '2001:4860:4860::8888', '8.8.8.8']
+    try:
+        resolver.nameservers = ['::1', '2001:4860:4860::8888', '8.8.8.8']
 
-    assert resolver.nameservers == [
-        '::1',
-        '2001:4860:4860::8888',
-        '8.8.8.8',
-    ]
-
-    resolver._closed = True
-    loop.close()
+        assert resolver.nameservers == [
+            '::1',
+            '2001:4860:4860::8888',
+            '8.8.8.8',
+        ]
+    finally:
+        loop.run_until_complete(resolver.close())
+        loop.close()
 
 
 @pytest.mark.asyncio
