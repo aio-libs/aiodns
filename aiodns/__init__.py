@@ -150,7 +150,7 @@ class DNSResolver:
         servers = []
         for server in self._channel.servers:
             if server.startswith('['):
-                servers.append(server[1:server.index(']')])
+                servers.append(server[1 : server.index(']')])
             else:
                 servers.append(server.rsplit(':', 1)[0])
         return servers
