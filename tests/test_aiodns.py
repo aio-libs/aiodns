@@ -942,6 +942,24 @@ def test_nameservers_strips_port() -> None:
     loop.close()
 
 
+def test_nameservers_ipv6_without_brackets_or_port() -> None:
+    """IPv6 nameservers round-trip without brackets or port."""
+    loop = asyncio.new_event_loop()
+    resolver = aiodns.DNSResolver(loop=loop, timeout=5.0)
+
+    try:
+        resolver.nameservers = ['::1', '2001:4860:4860::8888', '8.8.8.8']
+
+        assert resolver.nameservers == [
+            '::1',
+            '2001:4860:4860::8888',
+            '8.8.8.8',
+        ]
+    finally:
+        loop.run_until_complete(resolver.close())
+        loop.close()
+
+
 @pytest.mark.asyncio
 async def test_query_dns() -> None:
     """Test query_dns returns native pycares DNSResult."""

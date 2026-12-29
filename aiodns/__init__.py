@@ -144,9 +144,16 @@ class DNSResolver:
 
     @property
     def nameservers(self) -> Sequence[str]:
-        # pycares 5.x returns servers with port (e.g., '8.8.8.8:53')
-        # Strip port for backward compatibility with pycares 4.x
-        return [s.rsplit(':', 1)[0] for s in self._channel.servers]
+        # pycares 5.x returns servers with port (e.g., '8.8.8.8:53',
+        # '[::1]:53'). Strip the port (and IPv6 brackets) for backward
+        # compatibility with pycares 4.x.
+        servers = []
+        for server in self._channel.servers:
+            if server.startswith('['):
+                servers.append(server[1 : server.index(']')])
+            else:
+                servers.append(server.rsplit(':', 1)[0])
+        return servers
 
     @nameservers.setter
     def nameservers(self, value: Iterable[str | bytes]) -> None:
